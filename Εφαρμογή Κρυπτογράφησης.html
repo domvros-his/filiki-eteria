@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Κώδικας Φιλικής Εταιρείας</title>
+    
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+
+    <style>
+        body {
+            font-family: 'Georgia', serif; 
+            background-color: #d1c4a9; 
+            color: #2b2522;
+            padding: 10px;
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+        #app-container {
+            width: 100%;
+            max-width: 600px;
+            padding: 35px;
+            background-color: #f4efdf; 
+            border: 4px double #4a3b32;
+            box-shadow: 5px 5px 15px rgba(0,0,0,0.3);
+            box-sizing: border-box;
+            position: relative; 
+            overflow: hidden; /* Κρατάει την εικόνα αυστηρά μέσα στα όρια του πλαισίου */
+        }
+        /* Διόρθωση του Υδατογραφήματος για μέγιστη κάλυψη */
+        #app-container::before {
+            content: "";
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background-image: url('1.png');
+            background-size: cover; /* Άλλαξε σε cover για να απλωθεί σε όλη την επιφάνεια */
+            background-position: center;
+            background-repeat: no-repeat;
+            opacity: 0.12; 
+            z-index: 1; 
+            pointer-events: none; 
+        }
+        #app-container > * {
+            position: relative;
+            z-index: 2;
+        }
+        
+        h2 {
+            text-align: center;
+            color: #2b2522;
+            margin-top: 0;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            border-bottom: 1px solid #4a3b32;
+            padding-bottom: 15px;
+            margin-bottom: 25px;
+            font-size: 22px;
+        }
+        label {
+            font-weight: bold;
+            display: block;
+            margin-bottom: 8px;
+            color: #2b2522;
+            text-transform: uppercase;
+            font-size: 14px;
+            letter-spacing: 1px;
+        }
+        textarea {
+            width: 100%;
+            height: 120px;
+            padding: 12px;
+            font-family: 'Georgia', serif; 
+            font-size: 18px;
+            color: #2b2522;
+            background-color: rgba(252, 251, 247, 0.85);
+            border: 1px solid #8c7b6c;
+            box-sizing: border-box;
+            resize: vertical;
+        }
+        textarea:focus {
+            outline: none;
+            border-color: #631711; 
+            background-color: rgba(255, 255, 255, 0.95);
+        }
+        button {
+            display: block;
+            width: 100%;
+            padding: 14px;
+            font-family: 'Georgia', serif;
+            border: 2px solid transparent;
+            font-size: 16px;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            cursor: pointer;
+            margin: 20px 0 10px 0;
+            transition: all 0.3s ease;
+            box-sizing: border-box;
+        }
+        .encrypt-btn {
+            background-color: #631711; 
+            color: #f4efdf;
+            border-color: #3d0d09;
+        }
+        .encrypt-btn:hover {
+            background-color: #82221b;
+        }
+        .copy-btn {
+            background-color: #a37c35; 
+            color: #1a1513;
+            border-color: #755722;
+            margin: 0;
+        }
+        .copy-btn:hover {
+            background-color: #bfa15f;
+        }
+        .pdf-btn {
+            background-color: #1a2a3a; 
+            color: #f4efdf;
+            border-color: #0b131c;
+            margin: 0;
+        }
+        .pdf-btn:hover {
+            background-color: #2c4259;
+        }
+        .output-box {
+            background-color: rgba(234, 227, 205, 0.85);
+            font-weight: bold;
+            letter-spacing: 2px;
+        }
+        .action-buttons {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .app-footer {
+            margin-top: 30px;
+            padding-top: 15px;
+            border-top: 1px solid #8c7b6c;
+            text-align: center;
+            font-size: 13px;
+            color: #4a3b32;
+            font-style: italic;
+            line-height: 1.5;
+        }
+
+        @media (max-width: 480px) {
+            #app-container {
+                padding: 20px;
+                border-width: 2px;
+            }
+            h2 {
+                font-size: 18px;
+                letter-spacing: 1px;
+            }
+            .action-buttons {
+                flex-direction: column; 
+                gap: 10px;
+            }
+            textarea {
+                font-size: 16px; 
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="app-container">
+        <h2>Κωδικας Φιλικης Εταιρειας</h2>
+        
+        <div>
+            <label for="inputText">Αρχικο Κειμενο:</label>
+            <textarea id="inputText" placeholder="Γράψετε το μήνυμα..."></textarea>
+        </div>
+
+        <button onclick="encryptText()" class="encrypt-btn">Κρυπτογραφηση</button>
+
+        <div style="margin-top: 20px;">
+            <label for="outputText">Μυστικο Μηνυμα:</label>
+            <textarea id="outputText" class="output-box" readonly></textarea>
+        </div>
+
+        <div class="action-buttons">
+            <button onclick="copyText()" class="copy-btn" id="copyBtn">Αντιγραφη</button>
+            <button onclick="saveToPDF()" class="pdf-btn">Εκτυπωση PDF</button>
+        </div>
+
+        <div class="app-footer">
+            Παναγιώτης Δόμβρος, Εκπαιδευτικός-Θεατρολόγος-Επιμορφωτής ΤΠΕ, Διευθυντής 1ου Γυμνασίου Πυλαίας.
+        </div>
+    </div>
+
+    <script>
+        const cipherMap = {
+            'α': 'η', 'β': 'ξ', 'γ': 'υ', 'δ': 'ψ', 'ε': 'ω',
+            'ζ': '1', 'θ': '2', 'ι': '3', 'κ': '4', 'λ': '5',
+            'μ': '6', 'ν': '7', 'ξ': '4α', 'ο': '8', 'π': '9',
+            'ρ': 'ο', 'σ': 'α', 'ς': 'α', 'τ': 'β', 'φ': 'γ',
+            'χ': 'δ', 'ψ': '9α', 'ω': 'ε',
+            'η': '3', 'υ': '3' 
+        };
+
+        function encryptText() {
+            const input = document.getElementById('inputText').value;
+            const words = input.trim().split(/\s+/);
+            
+            if (words.length === 1 && words[0] === "") {
+                document.getElementById('outputText').value = "";
+                return;
+            }
+
+            const encryptedWords = words.map(word => {
+                let normalizedWord = word.normalize('NFD').replace(/[\u0300-\u036f]/g, "").toLowerCase();
+                normalizedWord = normalizedWord.replace(/ει/g, 'ι');
+
+                let encryptedWord = '';
+
+                for (let i = 0; i < normalizedWord.length; i++) {
+                    let char = normalizedWord[i];
+                    
+                    if (cipherMap[char]) {
+                        encryptedWord += cipherMap[char] + " "; 
+                    } else {
+                        encryptedWord += char + " "; 
+                    }
+                }
+                return encryptedWord.trim();
+            });
+
+            document.getElementById('outputText').value = encryptedWords.join(" / ");
+        }
+
+        function copyText() {
+            const outputText = document.getElementById('outputText').value;
+            
+            if (!outputText) {
+                return;
+            }
+
+            navigator.clipboard.writeText(outputText).then(() => {
+                const copyBtn = document.getElementById('copyBtn');
+                const originalText = copyBtn.innerText;
+                copyBtn.innerText = 'ΑΝΤΙΓΡΑΦΗΚΕ ✔';
+                
+                setTimeout(() => {
+                    copyBtn.innerText = originalText;
+                }, 2000);
+            });
+        }
+
+        function saveToPDF() {
+            const encryptedText = document.getElementById('outputText').value;
+            
+            if (!encryptedText) {
+                return;
+            }
+
+            const printElement = document.createElement('div');
+            
+            printElement.style.padding = '20px';
+            printElement.style.fontFamily = 'Georgia, serif'; 
+            printElement.style.fontSize = '22px'; 
+            printElement.style.lineHeight = '2';
+            printElement.style.wordWrap = 'break-word';
+            printElement.style.whiteSpace = 'pre-wrap';
+            printElement.style.color = '#000000';
+            printElement.style.backgroundColor = 'transparent'; 
+            
+            printElement.innerText = encryptedText;
+
+            const opt = {
+                margin:       20,
+                filename:     'Kriptografimeno_Minima.pdf',
+                image:        { type: 'jpeg', quality: 1 },
+                html2canvas:  { scale: 2 },
+                jsPDF:        { unit: 'mm', format: 'a4', orientation: 'portrait' }
+            };
+
+            html2pdf().set(opt).from(printElement).save();
+        }
+    </script>
+
+</body>
+</html>

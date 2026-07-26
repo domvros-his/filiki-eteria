@@ -1,0 +1,881 @@
+<!DOCTYPE html>
+
+<html lang="el">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Φιλική Εταιρεία — Ιστορικό Εργαστήρι</title>
+<style>
+:root{
+  --burgundy:#762f34;
+  --burgundy-dark:#542126;
+  --gold:#9a7424;
+  --cream:#f4eddf;
+  --paper:#fffdf8;
+  --ink:#272321;
+  --muted:#625b55;
+  --line:#d9cdbd;
+  --success:#275b3b;
+  --success-bg:#edf7f0;
+  --error:#842a2a;
+  --error-bg:#fff1f0;
+  --info:#385b73;
+  --info-bg:#edf5fa;
+  --shadow:0 12px 28px rgba(66,35,24,.11);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+  line-height:1.62;
+  background:var(--cream);
+  color:var(--ink);
+}
+button,input,textarea,select{font:inherit}
+button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible,[tabindex]:focus-visible,summary:focus-visible{
+  outline:3px solid #215a88;
+  outline-offset:3px;
+}
+a{color:var(--burgundy-dark)}
+header{
+  background:linear-gradient(135deg,var(--burgundy-dark),var(--burgundy));
+  color:#fff;
+  border-bottom:5px solid var(--gold);
+  padding:2rem 1rem 1.7rem;
+  text-align:center;
+}
+header h1{margin:0;font-size:clamp(1.8rem,4vw,3rem);letter-spacing:.01em}
+header p{max-width:780px;margin:.65rem auto 0;color:#f5ece5;font-size:1.05rem}
+.container{max-width:1050px;margin:1.5rem auto 3rem;padding:0 1rem}
+.panel{
+  background:var(--paper);
+  border:1px solid var(--line);
+  border-radius:16px;
+  box-shadow:var(--shadow);
+  padding:clamp(1rem,3vw,2rem);
+}
+.student-panel{
+  display:grid;
+  grid-template-columns:2fr 1fr 1fr;
+  gap:1rem;
+  margin-bottom:1.4rem;
+}
+.field label{display:block;font-weight:750;color:var(--burgundy-dark);margin-bottom:.35rem}
+.field input{
+  width:100%;padding:.72rem .8rem;border:1px solid #b9aa99;border-radius:9px;background:#fff;
+}
+.intro-note,.history-note,.accuracy-note{
+  border-left:5px solid var(--gold);
+  background:#fbf6e9;
+  padding:1rem 1.15rem;
+  border-radius:8px;
+  margin:1rem 0 1.35rem;
+}
+.accuracy-note{border-left-color:var(--info);background:var(--info-bg)}
+.history-note{border-left-color:var(--burgundy);background:#fbf0ef}
+.timeline{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:.7rem;
+  margin:1rem 0 1.5rem;
+}
+.time-step{
+  background:#fff;border:1px solid var(--line);border-top:4px solid var(--gold);
+  border-radius:10px;padding:.85rem;text-align:center;min-height:110px;
+}
+.time-step strong{display:block;color:var(--burgundy-dark);font-size:1.2rem}
+.tabs-wrap{position:sticky;top:0;z-index:20;background:var(--paper);padding-top:.2rem}
+.tabs{
+  display:flex;gap:.35rem;overflow-x:auto;border-bottom:2px solid var(--line);
+  scrollbar-width:thin;padding:.25rem 0 0;
+}
+.tab-btn{
+  flex:0 0 auto;min-width:170px;border:0;border-bottom:4px solid transparent;
+  background:#f7f1e8;color:var(--ink);padding:.85rem .95rem;cursor:pointer;
+  border-radius:9px 9px 0 0;font-weight:700;
+}
+.tab-btn:hover{background:#efe3d3;color:var(--burgundy-dark)}
+.tab-btn[aria-selected="true"]{background:#fff;color:var(--burgundy-dark);border-bottom-color:var(--gold)}
+.tab-content{display:none;padding-top:1.2rem}
+.tab-content.active{display:block;animation:fade .22s ease-out}
+@keyframes fade{from{opacity:.25;transform:translateY(3px)}to{opacity:1;transform:none}}
+h2{color:var(--burgundy-dark);font-size:clamp(1.45rem,3vw,2rem);margin:.2rem 0 .75rem}
+h3{color:var(--burgundy-dark);font-size:1.25rem;margin:2rem 0 .75rem;border-bottom:2px solid var(--gold);padding-bottom:.35rem}
+h4{color:var(--burgundy-dark);margin:1.2rem 0 .55rem}
+.source-card{
+  background:#fbfaf6;border:1px solid var(--line);border-radius:12px;
+  padding:1.15rem 1.2rem;margin:1rem 0 1.4rem;
+}
+.source-head{display:flex;align-items:center;gap:.55rem;flex-wrap:wrap;margin-bottom:.75rem}
+.badge{
+  display:inline-block;background:var(--burgundy-dark);color:#fff;border-radius:999px;
+  padding:.22rem .65rem;font-size:.78rem;font-weight:750;letter-spacing:.02em;
+}
+.badge.secondary{background:#6b5d4a}
+.source-title{font-weight:800;color:var(--burgundy-dark)}
+.source-text{margin:0;white-space:normal;text-align:left}
+.source-citation{display:block;margin-top:.8rem;padding-top:.7rem;border-top:1px solid var(--line);color:var(--muted);font-size:.87rem}
+details.modern,details.self-check,details.glossary,details.credits{
+  margin-top:.9rem;border:1px solid #c9bca9;border-radius:9px;background:#fff;
+}
+details summary{cursor:pointer;font-weight:750;color:var(--burgundy-dark);padding:.7rem .85rem}
+details[open] summary{border-bottom:1px solid var(--line)}
+details > div{padding:.8rem .95rem}
+.term{
+  position:relative;text-decoration:underline dotted var(--burgundy);text-underline-offset:3px;
+  cursor:help;font-weight:650;
+}
+.term::after{
+  content:attr(data-definition);position:absolute;left:0;bottom:calc(100% + 8px);z-index:30;
+  width:min(290px,80vw);padding:.65rem .75rem;border-radius:8px;background:#25201d;color:#fff;
+  font-size:.82rem;font-weight:400;line-height:1.35;box-shadow:0 6px 18px rgba(0,0,0,.22);
+  opacity:0;pointer-events:none;transform:translateY(4px);transition:.15s;
+}
+.term:hover::after,.term:focus::after{opacity:1;transform:none}
+.figure{
+  margin:1.15rem auto 1.55rem;background:#fff;border:1px solid var(--line);border-radius:12px;
+  padding:.85rem;max-width:900px;
+}
+.figure img{display:block;width:100%;height:auto;border-radius:8px}
+.figure.narrow{max-width:660px}
+.seal-source-layout{
+  display:grid;
+  grid-template-columns:minmax(210px,270px) minmax(0,1fr);
+  gap:1rem;
+  align-items:start;
+  margin:1.15rem 0 1.55rem;
+}
+.figure.seal-figure{
+  max-width:none;
+  width:100%;
+  margin:0;
+}
+.figure.seal-figure img{
+  width:100%;
+  height:auto;
+}
+.seal-caption-box{
+  background:#fff;
+  border:1px solid var(--line);
+  border-radius:12px;
+  padding:1rem 1.15rem;
+  color:var(--muted);
+  font-size:.92rem;
+  line-height:1.6;
+  min-height:100%;
+}
+.seal-caption-box p{margin:0}
+.seal-caption-box .seal-reference{
+  display:block;
+  margin-top:.7rem;
+  padding-top:.65rem;
+  border-top:1px solid var(--line);
+}
+.figure figcaption{font-size:.87rem;color:var(--muted);margin-top:.7rem;line-height:1.45}
+.visual-analysis{
+  display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin:1rem 0 1.5rem;
+}
+.activity{
+  background:#fff;border:1px solid var(--line);border-radius:12px;padding:1.15rem;
+  margin:1rem 0 1.4rem;box-shadow:0 3px 12px rgba(50,30,15,.05);
+}
+.question{font-weight:800;color:var(--burgundy-dark);margin:.2rem 0 .8rem}
+.options{display:grid;gap:.55rem}
+.options label{
+  display:flex;gap:.55rem;align-items:flex-start;padding:.65rem .7rem;border:1px solid transparent;
+  border-radius:8px;cursor:pointer;
+}
+.options label:hover{background:#f7f0e7;border-color:#dfd1bf}
+.options input{margin-top:.23rem;transform:scale(1.12)}
+textarea{
+  width:100%;min-height:125px;padding:.8rem;border:1px solid #b9aa99;border-radius:9px;
+  background:#fff;resize:vertical;
+}
+select{padding:.45rem .55rem;border:1px solid #b9aa99;border-radius:7px;background:#fff}
+.check-btn,.action-btn,.secondary-btn,.danger-btn{
+  border:0;border-radius:8px;padding:.62rem 1rem;cursor:pointer;font-weight:800;margin-top:.85rem;
+}
+.check-btn,.action-btn{background:var(--burgundy);color:#fff}
+.check-btn:hover,.action-btn:hover{background:var(--burgundy-dark)}
+.secondary-btn{background:#e9dfd0;color:var(--burgundy-dark)}
+.secondary-btn:hover{background:#dacbb7}
+.danger-btn{background:#f4dede;color:#742020}
+.danger-btn:hover{background:#e9caca}
+.feedback{display:none;margin-top:.75rem;padding:.72rem .8rem;border-radius:8px;font-weight:700}
+.feedback.correct{display:block;background:var(--success-bg);color:var(--success);border:1px solid #8bb49a}
+.feedback.incorrect{display:block;background:var(--error-bg);color:var(--error);border:1px solid #d39a95}
+.guide{
+  background:#faf5e8;border-left:4px solid var(--gold);padding:.8rem 1rem;border-radius:7px;margin:.8rem 0;
+}
+.guide ul{margin:.4rem 0 .1rem;padding-left:1.25rem}
+.checklist{display:grid;gap:.45rem}
+.checklist label{display:flex;gap:.55rem;align-items:flex-start}
+.stats{display:grid;gap:.7rem;margin:1rem 0 1.4rem}
+.stat-row{display:grid;grid-template-columns:190px 1fr 80px;align-items:center;gap:.6rem}
+.stat-bar{height:22px;border-radius:999px;background:#eadfce;overflow:hidden;border:1px solid #d4c5b1}
+.stat-bar span{display:block;height:100%;background:var(--burgundy)}
+.table-wrap{overflow-x:auto;margin:1rem 0}
+table.crypto{width:100%;border-collapse:collapse;min-width:700px;text-align:center}
+table.crypto th,table.crypto td{border:1px solid #cdbda9;padding:.6rem}
+table.crypto th{background:#eee4d6;color:var(--burgundy-dark)}
+table.crypto tr:nth-child(even) td{background:#fbf8f2}
+.synthesis-grid{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.summary-card{border:1px solid var(--line);border-radius:10px;padding:1rem;background:#fff}
+.summary-card h4{margin-top:0}
+.controls{
+  margin-top:1.7rem;padding:1rem 0 0;border-top:2px solid var(--line);
+  display:flex;gap:.7rem;flex-wrap:wrap;align-items:center;
+}
+.status{margin-right:auto;color:var(--burgundy-dark);font-weight:750}
+.progress-wrap{margin:1rem 0 .4rem}
+.progress-head{display:flex;justify-content:space-between;gap:1rem;font-size:.9rem;font-weight:700;color:var(--muted)}
+.progress{height:12px;background:#e7dac9;border-radius:999px;overflow:hidden;border:1px solid #cfbea8}
+.progress span{display:block;height:100%;width:0;background:var(--burgundy);transition:width .25s}
+footer{text-align:center;margin-top:2rem;padding-top:1.2rem;border-top:1px solid var(--line);color:var(--burgundy-dark);font-weight:700;font-size:.9rem}
+.small{font-size:.88rem;color:var(--muted)}
+.visually-hidden{position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;overflow:hidden!important;clip:rect(0,0,0,0)!important;white-space:nowrap!important;border:0!important}
+@media(max-width:780px){
+  .student-panel,.visual-analysis,.synthesis-grid{grid-template-columns:1fr}
+  .timeline{grid-template-columns:1fr 1fr}
+  .stat-row{grid-template-columns:125px 1fr 60px;font-size:.86rem}
+  .panel{padding:1rem}
+  .tabs-wrap{top:0}
+}
+@media(max-width:480px){
+  .timeline{grid-template-columns:1fr}
+  .tab-btn{min-width:150px}
+  .stat-row{grid-template-columns:1fr}
+  .stat-row strong{margin-bottom:-.25rem}
+}
+@media print{
+  body{background:#fff;font-size:10.5pt}
+  header{background:#fff;color:#000;border-bottom:2px solid #000;padding:0 0 1rem}
+  header p{color:#000}
+  .container{max-width:none;margin:0;padding:0}
+  .panel{box-shadow:none;border:0;padding:0}
+  .tabs-wrap,.controls,.check-btn,.progress-wrap{display:none!important}
+  .tab-content{display:block!important;page-break-before:always}
+  .tab-content:first-of-type{page-break-before:auto}
+  .source-card,.activity,.figure,.summary-card{break-inside:avoid}
+  details > div{display:block!important}
+  details{border:1px solid #aaa}
+  details summary{list-style:none}
+  .term::after{display:none}
+  textarea{min-height:70px}
+}
+
+
+.portrait-grid{
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem;
+  margin:1.15rem 0 1.55rem;align-items:stretch;
+}
+.portrait-card{
+  margin:0;background:#fff;border:1px solid var(--line);border-radius:12px;
+  padding:.75rem;display:flex;flex-direction:column;
+}
+.portrait-card img{
+  display:block;width:100%;height:360px;object-fit:contain;object-position:center;
+  border-radius:8px;background:#f7f2ea;
+}
+.portrait-card figcaption{
+  margin-top:.7rem;font-size:.86rem;color:var(--muted);line-height:1.45;
+}
+.portrait-card figcaption strong{color:var(--burgundy-dark)}
+.source-text.source-full{line-height:1.72}
+.source-text.source-full br{display:block;content:"";margin-top:.22rem}
+.credit-block{margin:.75rem 0}
+.credit-block h4{margin:.9rem 0 .35rem;color:var(--burgundy-dark)}
+.credit-block p{margin:.3rem 0}
+.embedded-app-shell{
+  margin:1rem 0 1.5rem;
+  padding:.75rem;
+  background:#fff;
+  border:1px solid var(--line);
+  border-radius:12px;
+}
+.embedded-app-frame{
+  display:block;
+  width:100%;
+  height:900px;
+  border:0;
+  border-radius:8px;
+  background:#d1c4a9;
+}
+.embedded-app-fallback{
+  margin:.75rem .25rem .15rem;
+  font-size:.9rem;
+  color:var(--muted);
+}
+.embedded-app-fallback a{font-weight:750}
+@media (max-width:780px){
+  .portrait-grid{grid-template-columns:1fr}
+  .portrait-card img{height:auto;max-height:520px}
+  .seal-source-layout{grid-template-columns:1fr}
+  .figure.seal-figure{max-width:270px;margin:0 auto}
+  .seal-caption-box{min-height:0}
+  .embedded-app-frame{height:1020px}
+}
+</style>
+</head>
+<body>
+<header>
+<h1>Ιστορικό Εργαστήρι: Φιλική Εταιρεία</h1>
+<p>Μελετώ πηγές, ελέγχω τεκμήρια, διακρίνω ιστορικές ερμηνείες και εξηγώ τη μετάβαση από τη μυστική οργάνωση στην Επανάσταση.</p>
+</header>
+<main class="container">
+<section class="panel">
+<div aria-label="Στοιχεία μαθητή ή μαθήτριας" class="student-panel">
+<div class="field"><label for="studentName">Ονοματεπώνυμο</label><input autocomplete="name" data-save="studentName" id="studentName"/></div>
+<div class="field"><label for="studentClass">Τμήμα</label><input data-save="studentClass" id="studentClass" placeholder="π.χ. Γ4"/></div>
+<div class="field"><label for="studentDate">Ημερομηνία</label><input data-save="studentDate" id="studentDate" type="date"/></div>
+</div>
+<div class="intro-note">
+<strong>Ιστορικός προσανατολισμός:</strong> Η Φιλική Εταιρεία ιδρύθηκε στις <strong>14 Σεπτεμβρίου 1814</strong> στην Οδησσό της <strong>Ρωσικής Αυτοκρατορίας</strong>, πόλη που σήμερα βρίσκεται στην Ουκρανία. Σκοπός της ήταν η προετοιμασία ένοπλου αγώνα για την ανεξαρτησία.
+  </div>
+<div aria-label="Σύντομη χρονογραμμή" class="timeline">
+<div class="time-step"><strong>1814</strong>Ίδρυση στην Οδησσό</div>
+<div class="time-step"><strong>1818</strong>Το κέντρο δράσης μεταφέρεται στην Κωνσταντινούπολη</div>
+<div class="time-step"><strong>1820</strong>Ο Αλέξανδρος Υψηλάντης αναλαμβάνει την ηγεσία</div>
+<div class="time-step"><strong>1821</strong>Έναρξη του επαναστατικού κινήματος</div>
+</div>
+<div aria-label="Πρόοδος δραστηριοτήτων" class="progress-wrap">
+<div class="progress-head"><span>Πρόοδος εργασίας</span><span id="progressText">0%</span></div>
+<div class="progress"><span id="progressBar"></span></div>
+</div>
+<div class="tabs-wrap">
+<div aria-label="Ενότητες εφαρμογής" class="tabs" role="tablist">
+<button aria-controls="idrysi" aria-selected="true" class="tab-btn" data-tab="idrysi" id="tab-idrysi" role="tab">1. Ίδρυση</button>
+<button aria-controls="composition" aria-selected="false" class="tab-btn" data-tab="composition" id="tab-composition" role="tab" tabindex="-1">2. Κοινωνική σύνθεση</button>
+<button aria-controls="initiation" aria-selected="false" class="tab-btn" data-tab="initiation" id="tab-initiation" role="tab" tabindex="-1">3. Εξάπλωση &amp; μύηση</button>
+<button aria-controls="crypto" aria-selected="false" class="tab-btn" data-tab="crypto" id="tab-crypto" role="tab" tabindex="-1">4. Μυστικότητα &amp; κώδικες</button>
+<button aria-controls="encryption-app" aria-selected="false" class="tab-btn" data-tab="encryption-app" id="tab-encryption-app" role="tab" tabindex="-1">5. Εφαρμογή κρυπτογράφησης</button>
+<button aria-controls="revolution" aria-selected="false" class="tab-btn" data-tab="revolution" id="tab-revolution" role="tab" tabindex="-1">6. Προς την Επανάσταση</button>
+</div>
+</div>
+<section aria-labelledby="tab-idrysi" class="tab-content active" id="idrysi" role="tabpanel">
+<h2>1. Η ίδρυση και οι στόχοι</h2>
+<p>Η καθιερωμένη ιστοριογραφική εκδοχή αναγνωρίζει ως ιδρυτές τον Νικόλαο Σκουφά, τον Αθανάσιο Τσακάλωφ και τον Εμμανουήλ Ξάνθο.</p>
+<div aria-label="Προσωπογραφίες των τριών ιδρυτών" class="portrait-grid"><figure class="portrait-card"><img alt="Προσωπογραφία του Νικόλαος Σκουφάς" loading="lazy" src="Nikolaos Skoufas.png"/><figcaption><strong>Νικόλαος Σκουφάς (1779–1818)</strong><br/>(Αθήνα, Γεννάδειος Βιβλιοθήκη)<br/><em>Ιστορία του Ελληνικού Έθνους</em>, Εκδοτική Αθηνών, Αθήνα 1975, τ. ΙΑ΄, σ. 426.</figcaption></figure><figure class="portrait-card"><img alt="Προσωπογραφία του Αθανάσιος Τσακάλωφ" loading="lazy" src="Athanasios Tsakalof.png"/><figcaption><strong>Αθανάσιος Τσακάλωφ (1790–1851)</strong><br/>(Αθήνα, Γεννάδειος Βιβλιοθήκη)<br/><em>Ιστορία του Ελληνικού Έθνους</em>, Εκδοτική Αθηνών, Αθήνα 1975, τ. ΙΑ΄, σ. 426.</figcaption></figure><figure class="portrait-card"><img alt="Προσωπογραφία του Εμμανουήλ Ξάνθος" loading="lazy" src="Emmanuel Xanthos.png"/><figcaption><strong>Εμμανουήλ Ξάνθος (1772–1851)</strong><br/>(Αθήνα, Γεννάδειος Βιβλιοθήκη)<br/><em>Ιστορία του Ελληνικού Έθνους</em>, Εκδοτική Αθηνών, Αθήνα 1975, τ. ΙΑ΄, σ. 427.</figcaption></figure></div>
+<div class="history-note">
+<strong>Ιστοριογραφική διευκρίνιση:</strong> Το σχολικό βιβλίο της Γ΄ Γυμνασίου αναφέρει και τον <strong>Παναγιώτη Αναγνωστόπουλο</strong> μεταξύ των πρωτεργατών. Σε άλλες ιστορικές συνθέσεις παρουσιάζεται ως σημαντικό πρώιμο στέλεχος και όχι ως ένας από τους τρεις αρχικούς ιδρυτές. Η διαφορετική διατύπωση δείχνει ότι η ιστορική γνώση διαμορφώνεται μέσα από τη σύγκριση πηγών και ερμηνειών.
+    </div>
+<h3>Πηγή 1 — Η «νεωτερικότητα» της Εταιρείας</h3>
+<article class="source-card">
+<div class="source-head"><span class="badge">Ιστορική μελέτη</span><span class="badge secondary">2003</span><span class="source-title">Η εθνική αποκατάσταση ως ελληνική ευθύνη</span></div>
+<div class="source-text source-full">«Η ίδρυση της Φιλικής Εταιρείας αποτελεί τη σπουδαιότερη πολιτική ενέργεια του υπόδουλου ελληνισμού, όπως και η οργάνωση της Ελληνικής Επανάστασης το κορύφωμα μιας μακράς σειράς πράξεων ανυπακοής και ανταρσίας προς την οθωμανική κυριαρχία. Η θετική αποτίμηση του έργου της Φιλικής Εταιρείας δεν οφείλεται μόνο στο γεγονός ότι δι' αυτής οργανώθηκε επιτυχώς η αντιοθωμανική εθνική επανάσταση των Ελλήνων αλλά κυρίως γιατί, μέσα σε ένα πνεύμα νεωτερικότητας, τέθηκε το ζήτημα της εθνικής αποκατάστασης με νέους όρους. Θεωρήθηκε δηλαδή η εθνική αποκατάσταση των Ελλήνων ζήτημα ελληνικού ενδιαφέροντος και ελληνικής ευθύνης και όχι, όπως συνέβαινε παλαιότερα, ένα ζήτημα που θα λυνόταν στο πλαίσιο μιας απελευθερωτικής - επεκτατικής δραστηριότητας κάποιας μεγάλης ευρωπαϊκής δύναμης.»<br/></div>
+<span class="source-citation"><em>- Παναγιωτόπουλος Β., «Η Φιλική Εταιρεία, οργανωτικές προϋποθέσεις της Εθνικής Επανάστασης», Παναγιωτόπουλος Β.(επιμ.), Ιστορία του Νέου Ελληνισμού, 1770-2000, Ελληνικά Γράμματα, Αθήνα 2003, τ. 3. σ. 9</em></span>
+<details class="modern"><summary>Απόδοση στη σημερινή γλώσσα</summary><div>Η Φιλική Εταιρεία θεωρείται ιδιαίτερα σημαντική, επειδή δεν περίμενε ότι η απελευθέρωση θα ερχόταν ως δώρο από μια μεγάλη ευρωπαϊκή δύναμη. Υποστήριξε ότι οι ίδιοι οι Έλληνες έπρεπε να οργανωθούν και να αναλάβουν την ευθύνη της ανεξαρτησίας τους.</div></details>
+</article>
+<div class="activity">
+<div class="question">1. Γιατί ο ιστορικός αξιολογεί θετικά το έργο της Φιλικής Εταιρείας;</div>
+<div class="options">
+<label><input data-progress="" data-save="" name="q1" type="radio" value="A"/>Επειδή συγκέντρωσε μεγάλα χρηματικά ποσά.</label>
+<label><input data-progress="" data-save="" name="q1" type="radio" value="B"/>Επειδή αντιμετώπισε την απελευθέρωση ως ευθύνη των ίδιων των Ελλήνων.</label>
+<label><input data-progress="" data-save="" name="q1" type="radio" value="C"/>Επειδή έπεισε ευρωπαϊκές δυνάμεις να κηρύξουν πόλεμο.</label>
+<label><input data-progress="" data-save="" name="q1" type="radio" value="D"/>Επειδή οργανώθηκε αποκλειστικά από στρατιωτικούς.</label>
+</div>
+<button class="check-btn" data-correct="B" data-feedback="fb1" data-group="q1" data-right="Σωστά. Η βασική αλλαγή ήταν η ανάληψη της ευθύνης από τους ίδιους τους Έλληνες." data-wrong="Ξαναδιάβασε την τελευταία περίοδο της πηγής: ποιος θεωρείται πλέον υπεύθυνος για την εθνική αποκατάσταση;">Έλεγχος</button>
+<div aria-live="polite" class="feedback" id="fb1"></div>
+</div>
+<div class="activity">
+<div class="question">2. Ποια φράση αποδίδει καλύτερα την κεντρική θέση της πηγής;</div>
+<div class="options">
+<label><input data-progress="" data-save="" name="q2" type="radio" value="A"/>«Η απελευθέρωση εξαρτάται αποκλειστικά από τη Ρωσία.»</label>
+<label><input data-progress="" data-save="" name="q2" type="radio" value="B"/>«Η παιδεία είναι ο μόνος δρόμος προς την ανεξαρτησία.»</label>
+<label><input data-progress="" data-save="" name="q2" type="radio" value="C"/>«Η εθνική απελευθέρωση απαιτεί ελληνική οργάνωση και δράση.»</label>
+<label><input data-progress="" data-save="" name="q2" type="radio" value="D"/>«Η επανάσταση πρέπει να αναβληθεί επ’ αόριστον.»</label>
+</div>
+<button class="check-btn" data-correct="C" data-feedback="fb2" data-group="q2" data-right="Σωστά. Αυτή είναι η βασική ερμηνευτική θέση του ιστορικού." data-wrong="Η πηγή αντιπαραθέτει την ελληνική πρωτοβουλία με την αναμονή ξένης επέμβασης.">Έλεγχος</button>
+<div aria-live="polite" class="feedback" id="fb2"></div>
+</div>
+<h3>Πηγή 2 — Στόχοι και αναζήτηση ηγεσίας</h3>
+<article class="source-card">
+<div class="source-head"><span class="badge">Ιστορική σύνθεση</span><span class="badge secondary">2006</span><span class="source-title">Τρεις στόχοι της ηγετικής ομάδας</span></div>
+<div class="source-text source-full">«Την Επανάσταση του 1821 προκάλεσε η Φιλική Εταιρεία, η οποία είχε ιδρυθεί το 1814 στην Οδησσό της Ρωσίας από τρεις Έλληνες, τον Εμμανουήλ Ξάνθο, τον Νικόλαο Σκουφά και τον Αθανάσιο Τσακάλωφ, τρεις άσημους εμπόρους. Αρχική πρόθεση των συνωμοτών πατριωτών ήταν να προκληθεί «εν καιρώ», αφού θα είχε δηλαδή αναπτυχθεί ικανοποιητικά η Εταιρεία και όταν παρουσιαζόταν η κατάλληλη ευκαιρία, γενική επανάσταση των Ελλήνων για την απελευθέρωση «του Ελληνικού Έθνους και της Πατρίδος». Στόχοι των συνωμοτών ήταν να κατηχήσουν στην Εταιρεία όσο το δυνατόν περισσότερους σημαίνοντες Έλληνες, να αναθέσουν την ηγεσία στον Ιωάννη Καποδίστρια, υπουργό των Εξωτερικών τότε της Ρωσίας, και μέσω αυτού να εξασφαλίσουν την υποστήριξη της κραταιάς και ομόδοξης μεγάλης δύναμης. Από τους τρεις αυτούς στόχους όμως οι ηγέτες της Εταιρείας μόνο τον πρώτο πέτυχαν: Αυτοί και τα άλλα στελέχη της κατήχησαν πλήθος σημαινόντων Ελλήνων σε όλα τα εθνικά κέντρα της εποχής. Ο Καποδίστριας αρνήθηκε να αναλάβει την ηγεσία της επειδή έκρινε πως οι περιστάσεις δεν ευνοούσαν την επιτυχία ενός εγχειρήματος όπως αυτό που σχεδίαζε η Εταιρεία. Για τον ίδιο λόγο ο Καποδίστριας αρνήθηκε να ζητήσει από τον Ρώσο αυτοκράτορα Αλέξανδρο Α΄ τη συνδρομή της Ρωσίας στη σχεδιαζόμενη επανάσταση των Ελλήνων.»<br/></div>
+<span class="source-citation"><em>- Βερέμης Θ. &amp; Κολιόπουλος Ι., Ελλάς. Η σύγχρονη συνέχεια. Από το 1821 μέχρι σήμερα, Καστανιώτης, Αθήνα 2006, σ. 193</em></span>
+</article>
+<div class="activity">
+<div class="question">3. Ποιον από τους αρχικούς στόχους πέτυχε κυρίως η Εταιρεία;</div>
+<div class="options">
+<label><input data-progress="" data-save="" name="q3" type="radio" value="A"/>Την ανάληψη της ηγεσίας από τον Καποδίστρια.</label>
+<label><input data-progress="" data-save="" name="q3" type="radio" value="B"/>Την επίσημη στρατιωτική υποστήριξη της Ρωσίας.</label>
+<label><input data-progress="" data-save="" name="q3" type="radio" value="C"/>Τη μύηση πολλών σημαντικών Ελλήνων.</label>
+<label><input data-progress="" data-save="" name="q3" type="radio" value="D"/>Τη δημιουργία συντάγματος πριν από την Επανάσταση.</label>
+</div>
+<button class="check-btn" data-correct="C" data-feedback="fb3" data-group="q3" data-right="Σωστά. Η Εταιρεία πέτυχε κυρίως τη διεύρυνση του δικτύου της." data-wrong="Η πηγή αναφέρει ότι ο Καποδίστριας αρνήθηκε και ότι δεν εξασφαλίστηκε ρωσική υποστήριξη.">Έλεγχος</button>
+<div aria-live="polite" class="feedback" id="fb3"></div>
+</div>
+<div class="activity">
+<div class="question">4. Σύγκρινε τις δύο πηγές. Σε ποιο σημείο συμφωνούν και ποια διαφορετική πλευρά φωτίζει καθεμία;</div>
+<textarea data-progress-text="" data-save="" id="compareSources" placeholder="Γράψε 5–7 προτάσεις. Χρησιμοποίησε τουλάχιστον ένα στοιχείο από κάθε πηγή."></textarea>
+<details class="self-check"><summary>Κριτήρια αυτοελέγχου</summary><div class="checklist">
+<label><input data-save="" type="checkbox"/> Αναφέρω ότι και οι δύο πηγές τονίζουν την ελληνική πρωτοβουλία.</label>
+<label><input data-save="" type="checkbox"/> Εξηγώ ότι η Πηγή 1 εστιάζει στη νέα πολιτική αντίληψη.</label>
+<label><input data-save="" type="checkbox"/> Εξηγώ ότι η Πηγή 2 εστιάζει στους συγκεκριμένους οργανωτικούς στόχους.</label>
+<label><input data-save="" type="checkbox"/> Χρησιμοποιώ τεκμήριο ή σύντομη αναφορά σε κάθε πηγή.</label>
+</div></details>
+</div>
+</section>
+<section aria-labelledby="tab-composition" class="tab-content" hidden="" id="composition" role="tabpanel">
+<h2>2. Η κοινωνική σύνθεση των καταγεγραμμένων μελών</h2>
+
+<article class="source-card">
+<div class="source-head"><span class="badge">Ιστορική μελέτη</span><span class="badge secondary">1975</span><span class="source-title">Σωζόμενος κατάλογος μελών</span></div>
+<div class="source-text source-full">«Ως τις παραμονές της επαναστάσεως, η Φιλική Εταιρεία είχε καταφέρει να προσελκύση μέλη από όλες σχεδόν τις σημαντικές περιοχές και κοινωνικές ομάδες του Ελληνισμού. Σύμφωνα με τον κατάλογο των μελών της Οργανώσεως, που καλύπτει όμως τμήμα μόνο της πραγματικής δυνάμεως της Εταιρείας, το 53,7 %(479) ήταν έμποροι. Η δεύτερη σε μέγεθος κατηγορία ήταν εκείνη των ελευθέρων επαγγελματιών (δασκάλων, ιατρών, γραμματέων κ.ά.) που αποτελούσαν το 13,1 % (117) των μελών. Η τρίτη κατηγορία, δηλαδή το 11,7 % (111) ήταν πρόκριτοι των επαρχιών, κυρίως από την Πελοπόννησο. Κληρικοί όλων των βαθμών αποτελούσαν το 9,5 % (85) των μελών της Εταιρείας. Στρατιωτικοί και μισθοφόροι, κυρίως παλαιοί αρματολοί και κλέφτες, που βρίσκονταν στο παρελθόν ή ήταν και τότε στην υπηρεσία ξένων στρατών, αποτελούσαν το 8,7 % (78) των μελών. Η πιο πολυάνθρωπη ωστόσο τάξη της ηπειρωτικής Ελλάδος, δηλαδή οι αγρότες, αποτελούσε μόλις το 0,60 % (6) των μελών.»<br/></div>
+<span class="source-citation"><em>- Φράγκος Γ., «Φιλική Εταιρεία», Ιστορία του Ελληνικού Έθνους, Εκδοτική Αθηνών, Αθήνα 1975, τ. ΙΑ, σ. 432</em></span>
+</article>
+<div aria-label="Γραφική απόδοση κοινωνικής σύνθεσης" class="stats">
+<div class="stat-row"><strong>Έμποροι</strong><div class="stat-bar"><span style="width:53.7%"></span></div><span>53,7%</span></div>
+<div class="stat-row"><strong>Ελεύθεροι επαγγελματίες</strong><div class="stat-bar"><span style="width:13.1%"></span></div><span>13,1%</span></div>
+<div class="stat-row"><strong>Πρόκριτοι</strong><div class="stat-bar"><span style="width:11.7%"></span></div><span>11,7%</span></div>
+<div class="stat-row"><strong>Κληρικοί</strong><div class="stat-bar"><span style="width:9.5%"></span></div><span>9,5%</span></div>
+<div class="stat-row"><strong>Στρατιωτικοί</strong><div class="stat-bar"><span style="width:8.7%"></span></div><span>8,7%</span></div>
+<div class="stat-row"><strong>Αγρότες</strong><div class="stat-bar"><span style="width:.6%;min-width:4px"></span></div><span>0,6%</span></div>
+</div>
+<div class="history-note">
+<strong>Προσοχή στην ερμηνεία:</strong> ο κατάλογος είναι αποσπασματικός. Επιπλέον, η κοινωνική σύνθεση των καταγεγραμμένων μελών μιας μυστικής οργάνωσης <strong>δεν ταυτίζεται</strong> με την κοινωνική σύνθεση όλων όσοι συμμετείχαν αργότερα στην Επανάσταση.
+    </div>
+<div class="activity">
+<div class="question">Πώς εξηγείς την έντονη ανισοκατανομή ανάμεσα στους εμπόρους και στους αγρότες στον σωζόμενο κατάλογο;</div>
+<div class="guide"><strong>Σκέψου:</strong><ul>
+<li>Ποιοι διέθεταν εμπορικά, οικογενειακά και παροικιακά δίκτυα;</li>
+<li>Ποιοι είχαν περισσότερες ευκαιρίες μετακίνησης, επικοινωνίας και πρόσβασης σε πληροφορίες;</li>
+<li>Ποιες δυσκολίες μετακίνησης, γραμματισμού και πρόσβασης σε αστικά δίκτυα αντιμετώπιζαν πολλοί αγροτικοί πληθυσμοί;</li>
+<li>Γιατί πρέπει να λάβουμε υπόψη ότι ο κατάλογος δεν είναι πλήρης;</li>
+</ul></div>
+<textarea data-progress-text="" data-save="" id="compositionAnswer" placeholder="Γράψε μια τεκμηριωμένη απάντηση 6–8 προτάσεων."></textarea>
+<details class="self-check"><summary>Κριτήρια αυτοελέγχου</summary><div class="checklist">
+<label><input data-save="" type="checkbox"/> Αναφέρω τα εμπορικά και παροικιακά δίκτυα.</label>
+<label><input data-save="" type="checkbox"/> Αναφέρω τη μεγαλύτερη δυνατότητα μετακίνησης και επικοινωνίας των εμπόρων.</label>
+<label><input data-save="" type="checkbox"/> Αποφεύγω τη γενίκευση ότι οι αγρότες δεν συμμετείχαν στην Επανάσταση.</label>
+<label><input data-save="" type="checkbox"/> Σχολιάζω ότι ο κατάλογος είναι αποσπασματικός.</label>
+</div></details>
+</div>
+</section>
+<section aria-labelledby="tab-initiation" class="tab-content" hidden="" id="initiation" role="tabpanel">
+<h2>3. Εξάπλωση και τελετουργικό μύησης</h2>
+<h3>Πηγή 3 — Η γρήγορη εξάπλωση και οι κίνδυνοι</h3>
+<article class="source-card">
+<div class="source-head"><span class="badge">Ιστορική μελέτη</span><span class="badge secondary">1975</span><span class="source-title">Από λιγότερα από 30 μέλη σε μαζικό δίκτυο</span></div>
+<div class="source-text source-full">«Η Εταιρεία σχεδιάσθηκε αρχικά ως αυστηρά συνωμοτική οργάνωση επιλέκτων, που θα απευθυνόταν μόνο προς "Έλληνας φιλοπάτριδας", προς όλους τους εκλεκτούς και ανδρείους των ομογενών. Οι αλλοεθνείς αποκλείονταν, όπως και οι γυναίκες, και μόνο αργότερα έγιναν δεκτοί ορισμένοι ξένοι και λίγες γυναίκες κατά σπάνια εξαίρεση. Η Εταιρεία στα πρώτα της βήματα συνάντησε σοβαρές δυσκολίες. Έως τα μέσα του 1817 είχε αναπτυχθεί κυρίως μεταξύ των Ελλήνων της Ρωσίας και της Μολδοβλαχίας και τα μέλη της δεν είχαν υπερβή τα 30. Σημαντική ανάπτυξη, με πολλές μυήσεις μάλιστα στην Ελλάδα, άρχισε να έχη από το 1818, όταν οι κυριώτεροι αρχηγοί εγκαταστάθηκαν στην Κωνσταντινούπολη και δώδεκα απόστολοι στάλθηκαν, όπου υπήρχαν κοινότητες Ελλήνων. Ραγδαιότερη ήταν η ανάπτυξη της Εταιρείας κατά το 1819, οπότε μυήθηκαν οι περισσότεροι αρχιερείς και πρόκριτοι της Πελοποννήσου και αρκετοί από τους "εκλεκτούς" άλλων περιοχών και ιδίως των ναυτικών νήσων του Αιγαίου και των Ιονίων νήσων. Κατά το 1820 η Εταιρεία είχε εξαπλωθεί σε όλες σχεδόν τις περιοχές της Ελλάδος και στις περισσότερες ελληνικές παροικίες του εξωτερικού. Πολλοί από τους κορυφαίους του Έθνους είχαν μυηθεί σ' αυτή ή γνώριζαν την ύπαρξή της και οι κατηχήσεις πολλαπλασιάζονταν μεταξύ των Ελλήνων όλων των τάξεων; ώστε τα μέλη της Εταιρείας να υπερβαίνουν ήδη τις 3.000. Ωστόσο, εξαιτίας του μεγάλου ενθουσιασμού ορισμένων από τους νέους προσηλύτους που προέβαιναν σε απρόσεκτες και ομαδικές συχνά κατηχήσεις, άρχισε κατά τους τελευταίους μήνες του 1820 και τους πρώτους του 1821 να χάνεται ο έλεγχος των μυήσεων, τα μέλη της Εταιρείας να αριθμούνται σε δεκάδες χιλιάδων και η εξάπλωσή της να έχη ξεπεράσει τα επιτρεπτά για μυστική οργάνωση όρια, με αποτέλεσμα να δημιουργείται σοβαρός κίνδυνος αποκαλύψεώς της.»<br/></div>
+<span class="source-citation"><em>- Δεσποτόπουλος Α., «Η Ελληνική Επανάσταση(1821-1830)», Ιστορία του Ελληνικού Έθνους, Εκδοτική Αθηνών, Αθήνα 1975, τ. ΙΒ΄, σ. 13</em></span>
+<details class="modern"><summary>Απόδοση στη σημερινή γλώσσα</summary><div>Η οργάνωση αναπτύχθηκε αργά ως το 1817, αλλά από το 1818 άρχισε να επεκτείνεται γρήγορα. Η μαζική στρατολόγηση αύξησε τη δύναμή της, ταυτόχρονα όμως έκανε δυσκολότερη τη διατήρηση της μυστικότητας.</div></details>
+</article>
+<div class="activity">
+<div class="question">1. Ποιο ήταν το βασικό δίλημμα που δημιούργησε η γρήγορη αύξηση των μελών;</div>
+<div class="options">
+<label><input data-progress="" data-save="" name="q4" type="radio" value="A"/>Περισσότερα μέλη σήμαιναν μεγαλύτερη δύναμη, αλλά και μεγαλύτερο κίνδυνο αποκάλυψης.</label>
+<label><input data-progress="" data-save="" name="q4" type="radio" value="B"/>Η αύξηση των μελών μείωσε το κόστος λειτουργίας.</label>
+<label><input data-progress="" data-save="" name="q4" type="radio" value="C"/>Η Εταιρεία έπαψε να έχει πολιτικό σκοπό.</label>
+<label><input data-progress="" data-save="" name="q4" type="radio" value="D"/>Οι ελληνικές παροικίες διέκοψαν κάθε επαφή.</label>
+</div>
+<button class="check-btn" data-correct="A" data-feedback="fb4" data-group="q4" data-right="Σωστά. Η μαζικότητα ενίσχυε την οργάνωση αλλά υπονόμευε τη μυστικότητά της." data-wrong="Σκέψου τι συμβαίνει σε μια μυστική οργάνωση όταν γνωρίζουν το μυστικό όλο και περισσότεροι άνθρωποι.">Έλεγχος</button>
+<div aria-live="polite" class="feedback" id="fb4"></div>
+</div>
+<h3>Οπτική πηγή — Αναπαράσταση της μύησης</h3>
+
+<figure class="figure narrow">
+<img alt="Ελληνικό γραμματόσημο του 1965 με θέμα τη Φιλική Εταιρεία" loading="lazy" src="stamp.jpg"/>
+<figcaption><strong>1965 — Έκδοση «Φιλική Εταιρεία»</strong><br/>(Ξυλογραφία του Διονυσίου Τσόκου, 1849)<br/>Πηγή: Ιστότοπος «Ελληνικά γραμματόσημα – Greek Stamps: The stamp is a work of art in miniature».</figcaption>
+</figure>
+<div class="visual-analysis">
+<div class="activity">
+<div class="question">Τι παρατηρείς;</div>
+<textarea data-progress-text="" data-save="" id="visualObserve" placeholder="Πρόσωπα, στάσεις σώματος, αντικείμενα, χώρος, ενδυμασία..."></textarea>
+</div>
+<div class="activity">
+<div class="question">Τι δεν μπορούμε να γνωρίζουμε μόνο από την εικόνα;</div>
+<textarea data-progress-text="" data-save="" id="visualLimits" placeholder="Σκέψου τη χρονολογία δημιουργίας και τον καλλιτεχνικό χαρακτήρα της εικόνας."></textarea>
+</div>
+</div>
+<h3>Πηγή 4 — Τα κριτήρια του υποψηφίου</h3>
+<article class="source-card">
+<div class="source-head"><span class="badge">Ιστορική μελέτη με παράθεμα οδηγιών</span><span class="badge secondary">1975</span><span class="source-title">Η «Διδασκαλία» των κατηχητών</span></div>
+<div class="source-text source-full">«Μεγάλο μέρος του τελετουργικού της Εταιρείας επήγαζε από τοπικές παραδοσιακές τελετές: ιεροτελεστίες μυήσεων οι οποίες απέρρεαν από αρχαίες μαγικές δοξασίες και ετελούντο για να εορτασθή ο "προσηλυτισμός". Δηλαδή να αποκτήση ο μυούμενος μια νέα κοινωνική και πολιτική ταυτότητα.»<br/><br/>
+                «Οδηγίες για το τελετουργικό της μυήσεως περιέχονταν στο εγχειρίδιο της Εταιρείας, τη "Διδασκαλία". Χειρόγραφες οδηγίες διανέμονταν στους "Ιερείς", τα μέλη του τρίτου βαθμού, σ' αυτά που είχε ανατεθή η μύηση νέων μελών. Οι οδηγίες αυτές ανέφεραν στην αρχή: "Αφού γνωρίσης έναν Γραικόν, ότι είναι βέβαιος και θερμός εραστής της Πατρίδος και καλός άνθρωπος. ότι δεν είναι μέλος σε καμίαν άλλη εταιρείαν μυστικήν, οποία και αν είναι. ότι επιθυμεί να κατηχηθή εις την Εταιρείαν μας όχι από απλήν περιέργειαν, αλλ' από καθαρόν πατριωτισμόν, τότε του δίδεις την υπόσχεσιν, ότι θέλεις τον δεχθή σεις την Εταιρείαν."»<br/></div>
+<span class="source-citation"><em>- Φράγκος, Γ., «Φιλική Εταιρεία», Ιστορία του Ελληνικού Έθνους, Εκδοτική Αθηνών, Αθήνα 1975, τ. ΙΑ΄, σ. 425-427</em></span>
+<details class="modern"><summary>Απόδοση στη σημερινή γλώσσα</summary><div>Ο κατηχητής έπρεπε να βεβαιωθεί ότι ο υποψήφιος ήταν αξιόπιστος, πατριώτης και καλός άνθρωπος, ότι δεν ανήκε σε άλλη μυστική οργάνωση και ότι ζητούσε να μυηθεί από πραγματικό ενδιαφέρον για την πατρίδα και όχι από περιέργεια.</div></details>
+</article>
+<div class="activity">
+<div class="question"><strong>Παιχνίδι ρόλων:</strong> Ως «Ιερέας»–κατηχητής, ποια κριτήρια θα ελέγξεις πριν δεχτείς έναν υποψήφιο;</div>
+<textarea data-progress-text="" data-save="" id="initiationAnswer" placeholder="Κατάγραψε τα κριτήρια και εξήγησε γιατί κάθε κριτήριο ήταν σημαντικό για μια μυστική οργάνωση."></textarea>
+<details class="self-check"><summary>Κριτήρια αυτοελέγχου</summary><div class="checklist">
+<label><input data-save="" type="checkbox"/> Αξιοπιστία και καλός χαρακτήρας.</label>
+<label><input data-save="" type="checkbox"/> Πατριωτικό κίνητρο και όχι απλή περιέργεια.</label>
+<label><input data-save="" type="checkbox"/> Μη συμμετοχή σε άλλη μυστική οργάνωση.</label>
+<label><input data-save="" type="checkbox"/> Εξήγηση της σχέσης των κριτηρίων με τη μυστικότητα.</label>
+</div></details>
+</div>
+</section>
+<section aria-labelledby="tab-crypto" class="tab-content" hidden="" id="crypto" role="tabpanel">
+<h2>4. Μυστικότητα, Αόρατη Αρχή και κρυπτογραφία</h2>
+<h3>Πηγή 5 — Το πρόγραμμα και τα όριά του</h3>
+<article class="source-card">
+<div class="source-head"><span class="badge">Ιστορική μελέτη</span><span class="badge secondary">1975</span><span class="source-title">Σαφής σκοπός, χωρίς αναλυτικό πολίτευμα</span></div>
+<div class="source-text source-full">«Πριν προβούν σε οποιαδήποτε ενέργεια, οι τρεις ιδρυτές της Φιλικής καθιέρωσαν κρυπτογραφικό κώδικα για την αλληλογραφία των μελών της και όρισαν τα αρχικά γράμματα που θα χρησιμοποιούσε ο καθένας. Δεν υπήρξαν μανιφέστα, συντάγματα ή διακηρύξεις. Τουλάχιστον ένας χρόνος θα περνούσε πριν αποκτήση η Εταιρεία κάποια οργανωτική δομή και πριν συνταχθούν οι γνωστοί όρκοι μυήσεως των μελών της. Σύντονες προσπάθειες μυήσεως μελών δεν έγιναν πριν από το 1818. Επίσης ούτε και τότε, αλλά ακόμη και ούτε ως το 1828 ανακοίνωσε η Φιλική Εταιρεία ποιο ήταν το πρόγραμμά της. Ως σκοπό της έθετε την απελευθέρωση της πατρίδος και πέρα από αυτό δεν υπάρχουν μαρτυρίες ότι αποφασίσθηκε ο,τιδήποτε άλλο, π.χ. ποιο θα ήταν το καθεστώς της ανεξάρτητης Ελλάδος, βασιλεία ή αβασίλευτη δημοκρατία.»<br/></div>
+<span class="source-citation"><em>- Φράγκος, Γ., «Φιλική Εταιρεία», Ιστορία του Ελληνικού Έθνους, Εκδοτική Αθηνών, Αθήνα 1975, τ. ΙΑ΄, σ. 425-427</em></span>
+<div class="accuracy-note"><strong>Σημείωση για το «1828»:</strong> η χρονολογία διατηρείται επειδή παρατίθεται έτσι στο χρησιμοποιούμενο απόσπασμα. Για την ερμηνεία κρατούμε το ασφαλές συμπέρασμα ότι <strong>έως την έναρξη της Επανάστασης</strong> δεν είχε διατυπωθεί αναλυτικό και κοινά αποδεκτό πολιτειακό πρόγραμμα. Η Φιλική Εταιρεία είχε ουσιαστικά ολοκληρώσει τον προπαρασκευαστικό της ρόλο μετά το 1821.</div>
+</article>
+<h3>Πηγή 6 — Η σφραγίδα της Υπέρτατης Αρχής</h3>
+<div class="seal-source-layout">
+<figure class="figure seal-figure">
+<img alt="Σφραγίδα της Υπέρτατης Αρχής της Φιλικής Εταιρείας" loading="lazy" src="σφραγίδα.jpg"/>
+</figure>
+<div class="seal-caption-box">
+<p>Η σφραγίδα της Υπέρτατης Αρχής της Φιλικής Εταιρείας με τα αρχικά γράμματα των βαπτιστικών ονομάτων των ηγετικών της στελεχών (Αθανάσιος Τσακάλωφ, Αντώνιος Κομιζόπουλος, Παναγιώτης Αναγνωστόπουλος, Νικόλαος Γαλάτης, Εμμανουήλ Ξάνθος, Παναγιώτης Σέκερης, Άνθιμος Γαζής, Αθανάσιος Σέκερης). Στην κορυφή το γράμμα Ι είναι το αρχικό του Ιωάννη Καποδίστρια, που οι Φιλικοί πίστευαν ότι θα αποδεχθεί την ηγεσία της Εταιρείας. Τα τρία γράμματα στο κέντρο δεν έχουν ερμηνευθεί.</p>
+<span class="seal-reference">(Αθήνα, Εθνικό Ιστορικό Μουσείο)<br/><em>Ιστορία του Ελληνικού Έθνους</em>, Εκδοτική Αθηνών, Αθήνα 1975, τ. ΙΒ΄, σ. 10.</span>
+</div>
+</div>
+<h3>Πηγή 7 — Η Αόρατη Αρχή</h3>
+<article class="source-card">
+<div class="source-head"><span class="badge">Απομνημονεύματα συμμετέχοντα</span><span class="badge secondary">1845</span><span class="source-title">Ο Εμμανουήλ Ξάνθος εξηγεί τη μυστικότητα</span></div>
+<div class="source-text source-full">«Ἑταιρία τοιαύτης φύσεως ἀντικείμενον ἔχουσα τὴν παλιγγενεσίαν ἑνὸς πρὸ αἰώνων δεδουλωμένου ἔθνους, δὲν ἦτο δυνατὸν νὰ ὑπάρξῃ ἄνευ Ἀρχηγῶν· ἡ Ὁμᾶς τούτων, ἥτις ἔμελλε νὰ ἀναλάβῃ τὴν ἀνωτέραν διεύθυνσιν τοῦ τολμηροῦ καὶ δυσκόλου τούτου ἔργου, ὠνομάσθη, Ἀρχὴ, ἄγνωστος καὶ ἀφανὴς εἰς ὅλους τοὺς προσηλύτους ἀδελφοὺς τῆς Ἑταιρίας ταύτης· τὰ συμβάντα τοῦ ἀειμνήστου Ῥήγα καὶ Παππᾶ Εὐθυμίου καὶ ἄλλα δικαιολογούμενα αἴτια, παρακίνησαν τοὺς Ἀρχηγοὺς, νὰ φυλάξωσι μυστικὴν τὴν Ἀρχὴν, μέχρι τῆς ἐνάρξεως τῆς ἐπαναστάσεως· διὰ τοῦτο πολλοὶ ἀπατηθέντες ἐξέλαβον ὡς Ἀρχηγοὺς διάφορα ὑποκείμενα, ὄχι μόνον ἐκ τῶν κατηχηθέντων προσηλύτων ἀδελφῶν τῆς Ἑταιρίας ταύτης, ἀλλὰ καὶ ἐξ ἐκείνων οἵτινες δὲν εἶχον γνῶσιν, ἴσως καὶ διάθεσιν τοῦ ἐπιχειρήματος.»<br/></div>
+<span class="source-citation"><em>- ΑΠΟΜΝΗΜΟΝΕΥΜΑΤΑ ΠΕΡΙ ΤΗΣ ΦΙΛΙΚΗΣ ΕΤΑΙΡΙΑΣ. ΥΠΟ ΕΜΜΑΝΟΥΗΛ ΞΑΝΘΟΥ. ΑΘΗΝΑΙ. ΕΚ ΤΟΥ ΤΥΠΟΓΡΑΦΕΙΟΥ Α. ΓΚΑΡΠΟΛΑ. 1845. (Σελίδα 50)</em></span>
+<details class="modern"><summary>Απόδοση στη σημερινή γλώσσα</summary><div>Η ανώτερη ηγετική ομάδα ονομάστηκε «Αρχή» και παρέμενε άγνωστη στα περισσότερα μέλη. Οι ηγέτες θεωρούσαν ότι η αποκάλυψη προσώπων θα μπορούσε να οδηγήσει σε συλλήψεις και καταστροφή της οργάνωσης, όπως είχε συμβεί παλαιότερα με τον Ρήγα και άλλους επαναστάτες.</div></details>
+</article>
+<div class="activity">
+<div class="question">1. Γιατί η «Αρχή» παρέμενε άγνωστη στα απλά μέλη;</div>
+<div class="options">
+<label><input data-progress="" data-save="" name="q5" type="radio" value="A"/>Για να προστατευθεί η ηγεσία και ολόκληρη η οργάνωση από αποκάλυψη και συλλήψεις.</label>
+<label><input data-progress="" data-save="" name="q5" type="radio" value="B"/>Επειδή δεν υπήρχε κανένα ηγετικό στέλεχος.</label>
+<label><input data-progress="" data-save="" name="q5" type="radio" value="C"/>Για να μην αποκτήσει ποτέ πολιτικό σκοπό η Εταιρεία.</label>
+<label><input data-progress="" data-save="" name="q5" type="radio" value="D"/>Επειδή ο Καποδίστριας είχε ήδη αναλάβει μυστικά.</label>
+</div>
+<button class="check-btn" data-correct="A" data-feedback="fb5" data-group="q5" data-right="Σωστά. Η απόκρυψη της ηγεσίας ήταν μέτρο ασφάλειας." data-wrong="Η πηγή συνδέει ρητά τη μυστικότητα με παλαιότερες συλλήψεις επαναστατών.">Έλεγχος</button>
+<div aria-live="polite" class="feedback" id="fb5"></div>
+</div>
+<h3>Πηγή 8 — Κωδικοποίηση ονομάτων</h3>
+<article class="source-card">
+<div class="source-head"><span class="badge">Απομνημονεύματα συμμετέχοντα</span><span class="badge secondary">1845</span><span class="source-title">Αρχικά και συνθηματικά ονόματα</span></div>
+<div class="source-text source-full">«Οἱ δὲ Ἀρχηγοὶ τῆς Ἑταιρίας εἰς τὴν ἀλληλογραφίαν των, ἀντὶ τῶν κυρίων ὀνομάτων των, ἐμεταχειρίζοντο τὰ στοιχεῖα τοῦ ἀλφαβήτου ὡς ἀκολούθως·<br/>
+                Α. Β. — ὁ Ἀθανάσιος Τζακάλοφ.<br/>
+                Α. Γ. — ὁ Νικόλαος Σκουφᾶς.<br/>
+                Α. Δ. — ὁ Ἐμμανουὴλ Ξάνθος, ἀλλ’ ἔπειτα ἐξαιτίας τοῦ Γαλάτη ἔλαβε τὸ: Α. Θ. — <br/>
+                Α. Ε. — ὁ Ἀντώνιος Κομιζόπουλος.<br/>
+                Α. Ζ. — ὁ Ἄνθιμος Γαζῆς.<br/>
+                Α. Π. — ὁ Ἀθανάσιος Σέκερης.<br/>
+                Α. Ι. — ὁ Παναγιώτης Ἀναγνωστόπουλος.<br/>
+                Α. Κ. — ὁ Παναγιώτης Σέκερης.<br/>
+                Α. Λ. — ὁ Γεώργιος Λεβέντης.<br/>
+                Α. Μ. — ὁ Γρηγόριος Δικαῖος Φλέσας καὶ Ἁρμόδιος.<br/>
+                Α. Ξ. — ὁ Νικόλαος Πατζιμάδης.<br/>
+                Α. Ρ. καὶ καλὸς—ὁ Ἀλέξανδρος Ὑψηλάντης.»<br/></div>
+<span class="source-citation"><em>- ΑΠΟΜΝΗΜΟΝΕΥΜΑΤΑ ΠΕΡΙ ΤΗΣ ΦΙΛΙΚΗΣ ΕΤΑΙΡΙΑΣ. ΥΠΟ ΕΜΜΑΝΟΥΗΛ ΞΑΝΘΟΥ. ΑΘΗΝΑΙ. ΕΚ ΤΟΥ ΤΥΠΟΓΡΑΦΕΙΟΥ Α. ΓΚΑΡΠΟΛΑ. 1845. (Σελίδα 50)</em></span>
+</article><div class="history-note">Διευκρίνιση: στη συγκεκριμένη καταγραφή το «Αρμόδιος» είναι συνθηματικό όνομα του Γρηγορίου Δικαίου Φλέσσα και όχι δεύτερο πρόσωπο.</div>
+<div class="activity">
+<div class="question">2. Ποιο πρόσωπο κρύβεται πίσω από τα «Α.Ρ. και καλός»;</div>
+<div class="options">
+<label><input data-progress="" data-save="" name="q6" type="radio" value="A"/>Νικόλαος Σκουφάς</label>
+<label><input data-progress="" data-save="" name="q6" type="radio" value="B"/>Αθανάσιος Τσακάλωφ</label>
+<label><input data-progress="" data-save="" name="q6" type="radio" value="C"/>Αλέξανδρος Υψηλάντης</label>
+<label><input data-progress="" data-save="" name="q6" type="radio" value="D"/>Γρηγόριος Δικαίος Φλέσσας</label>
+</div>
+<button class="check-btn" data-correct="C" data-feedback="fb6" data-group="q6" data-right="Σωστά. Πρόκειται για τον Αλέξανδρο Υψηλάντη." data-wrong="Έλεγξε την τελευταία αντιστοιχία της λίστας.">Έλεγχος</button>
+<div aria-live="polite" class="feedback" id="fb6"></div>
+</div>
+<h3>Πηγή 9 — Το μετωνυμικό λεξικό</h3>
+<article class="source-card">
+<div class="source-head"><span class="badge">Ψηφιακή εγκυκλοπαίδεια</span><span class="badge secondary">2008</span><span class="source-title">Κωδικές λέξεις στην αλληλογραφία</span></div>
+<div class="source-text source-full">«Για τη φύλαξη του μυστικού της Εταιρείας οι φιλικοί –κυρίως από το βαθμό των ιερέων και πάνω– χρησιμοποιούσαν ειδικό κρυπτογραφικό αλφάβητο, το οποίο αποτελούνταν από 22 στοιχεία (βλ. βοηθητικό κατάλογο). Επίσης, στην αλληλογραφία τους χρησιμοποιούσαν κωδικοποιημένο μετωνυμικό λεξικό. Έτσι, ο εχθρός αναφερόταν ως «αγκάθι», τα μέλη της εταιρείας ως «σύννεφα», οι Άγγλοι ως «σιδηροί», οι Φαναριώτες ως «οινοπόται» κ.λπ. Αντίστοιχα, στη θέση διαφόρων τοπωνυμίων χρησιμοποιούσαν κρυπτογραφικούς αριθμούς.15»<br/></div>
+<span class="source-citation"><em>- Ανεμοδουρά Μαρία, «Φιλική Εταιρεία», 2008, Πηγή: Ιστότοπος «Encyclopaedia of the Hellenic World, Black Sea»</em></span>
+</article>
+<div class="activity">
+<div class="question">3. Συμπλήρωσε το κωδικοποιημένο μήνυμα.</div>
+<p>«Είδα τα <select data-progress-select="" data-save="" id="crypt1"><option value="">—</option><option value="wrong">αγκάθια</option><option value="correct">σύννεφα</option></select> να συγκεντρώνονται. Πρέπει να προσέχουμε τους <select data-progress-select="" data-save="" id="crypt2"><option value="">—</option><option value="correct">σιδηρούς</option><option value="wrong">οινοπότες</option></select>, ενώ το <select data-progress-select="" data-save="" id="crypt3"><option value="">—</option><option value="correct">αγκάθι</option><option value="wrong">σύννεφο</option></select> παραμονεύει.»</p>
+<button class="check-btn" id="cryptCheck">Αποκρυπτογράφηση</button>
+<div aria-live="polite" class="feedback" id="cryptFeedback"></div>
+</div>
+<h3>Πηγή 10 — Το αλφάβητο των «Ιερέων»</h3>
+<article class="source-card">
+<div class="source-head"><span class="badge">Ιστορικό έργο</span><span class="badge secondary">1834</span><span class="source-title">22 αντιστοιχίες γραμμάτων και συμβόλων</span></div>
+<div class="source-text source-full">«Ἓν μέτρον ἔπρεπε νὰ ἀσφαλίζῃ τὰς ἀμοιβαίας κοινοποιήσεις τῆς Ἑταιρίας. Ἰδοὺ ἡ αἰτία τῆς μορφώσεως νέου Ἀλφαβήτου, ὄχι πολυπλόκου, μήτε τόσον δυσκόλου, (κατὰ τὰ ἔχοντα τὸ ἐκ συνθήκης Λεξικόν). Ἐσύγκειτο τοῦτο ἀπὸ στοιχεῖα Ἑλληνικὰ καὶ Ἀραβικοὺς ἀριθμούς : ὅλα 22, ὡς ἀκολούθως.<br/>
+                η | ξ | υ | ψ | ω | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 4α | 8<br/>
+                α | β | γ | δ | ε | ζ | θ | ι | κ | λ | μ | ν | ξ | ο<br/>
+                9 | ο | α | β | γ | δ | 9α| ε<br/>
+                π | ρ | σ | τ | φ | χ | ψ | ου<br/><br/>
+                Αἱ ὑπογραφαὶ ἦσαν συμβολικαὶ χωρὶς ἄλλου τινος. Ἐσυγχωροῦντο αἱ ἐκ συνθήκης ἀλληγορίαι διὰ τὴν περιπλοκὴν τοῦ νοήματος. Εἰς χρῆσιν ἦτον ὡσεπιτοπλεῖστον καὶ ἡ συνήθης Ἑλληνικὴ γραφὴ διὰ τῆς παρενθέσεως τῶν μετωνυμικῶν λέξεων. Μετεχειρίζοντό τινες καὶ τὴν Σκυτάλην (α). Τὰ ἀνωτέρω Γράμματα, κυρίως λεγόμενα Γράμματα τῶν Ἱερέων, δὲν ἦσαν γνωστὰ εἰς τοὺς δύο πρώτους Βαθμοὺς τῶν Ἀδελφοποιητῶν καὶ τῶν Συστημένων.»<br/></div>
+<span class="source-citation"><em>- Φιλήμων Ιωάννης, Δοκίμιον ιστορικόν περί της Φιλικής Εταιρείας, Ναύπλιο 1834, σ. 143</em></span>
+</article>
+<div aria-label="Πίνακας κρυπτογραφικού αλφαβήτου" class="table-wrap" role="region" tabindex="0">
+<table class="crypto">
+<caption class="visually-hidden">Αντιστοιχία κανονικών γραμμάτων και κρυπτογραφικών συμβόλων</caption>
+<thead><tr><th>Κανονικό</th><th>α</th><th>β</th><th>γ</th><th>δ</th><th>ε</th><th>ζ</th><th>θ</th><th>ι</th><th>κ</th><th>λ</th><th>μ</th><th>ν</th><th>ξ</th><th>ο</th><th>π</th><th>ρ</th><th>σ</th><th>τ</th><th>φ</th><th>χ</th><th>ψ</th><th>ου</th></tr></thead>
+<tbody><tr><th>Κώδικας</th><td>η</td><td>ξ</td><td>υ</td><td>ψ</td><td>ω</td><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td><td>6</td><td>7</td><td>4α</td><td>8</td><td>9</td><td>ο</td><td>α</td><td>β</td><td>γ</td><td>δ</td><td>9α</td><td>ε</td></tr></tbody>
+</table>
+</div>
+<div class="activity">
+<div class="question">4. Ποια είναι η σωστή κωδικοποίηση της λέξης «ΠΑΤΡΙΣ»;</div>
+<div class="options">
+<label><input data-progress="" data-save="" name="q7" type="radio" value="A"/>9 – η – β – ο – 3 – α</label>
+<label><input data-progress="" data-save="" name="q7" type="radio" value="B"/>η – 9 – ο – β – α – 3</label>
+<label><input data-progress="" data-save="" name="q7" type="radio" value="C"/>9 – ξ – β – 8 – 3 – α</label>
+<label><input data-progress="" data-save="" name="q7" type="radio" value="D"/>α – η – τ – ρ – ι – σ</label>
+</div>
+<button class="check-btn" data-correct="A" data-feedback="fb7" data-group="q7" data-right="Σωστά: π→9, α→η, τ→β, ρ→ο, ι→3, σ→α." data-wrong="Χρησιμοποίησε μία προς μία τις αντιστοιχίες του πίνακα.">Έλεγχος</button>
+<div aria-live="polite" class="feedback" id="fb7"></div>
+</div>
+<details class="credits"><summary>Συντελεστές αρχικού υλικού, προέλευση και άδεια</summary><div class="credit-block">
+<p>Το παρόν αναπτύχθηκε στο πλαίσιο του έργου <strong>«Ψηφιακό Σχολείο ΙΙ: Επέκταση και Αξιοποίηση της Ψηφιακής Εκπαιδευτικής Πλατφόρμας, των Διαδραστικών Βιβλίων και του Αποθετηρίου Μαθησιακών Αντικειμένων»</strong> του ΕΠ <strong>«Ανάπτυξη Ανθρώπινου Δυναμικού, Εκπαίδευση και Διά Βίου Μάθηση»</strong> του ΥΠΠΕΘ, το οποίο υλοποιείται από το ΙΤΥΕ <strong>«ΔΙΟΦΑΝΤΟΣ»</strong> και συγχρηματοδοτείται από την Ευρωπαϊκή Ένωση (<strong>Ευρωπαϊκό Κοινωνικό Ταμείο – ΕΚΤ</strong>) και το Ελληνικό Δημόσιο στο πλαίσιο του ΕΣΠΑ 2014–2020.</p>
+<h4>Αρχικό μαθησιακό αντικείμενο</h4>
+<p><strong>Ίδρυση και οργάνωση της Φιλικής Εταιρείας – Το κρυπτογραφικό αλφάβητο</strong></p>
+<p><strong>Έκδοση:</strong> 1.0   <strong>Ημερομηνία:</strong> 26.08.2019</p>
+<h4>Συντελεστές</h4>
+<p><strong>Υπεύθυνος περιεχομένου / μέλος ομάδας παιδαγωγικού σχεδιασμού:</strong><br/>
+Χαρίκλεια Ανδρεάδου, Συντονίστρια Εκπαιδευτικού Έργου ΠΕ70 Δασκάλων, MSc</p>
+<p><strong>Μέλος ομάδας παιδαγωγικού σχεδιασμού / υπεύθυνος τεχνικού σχεδιασμού / τεχνική υλοποίηση:</strong><br/>
+Ιωάννης Καραμαγκίδης, Εκπαιδευτικός ΠΕ70 Δασκάλων, PhD</p>
+<p><strong>Υπεύθυνος περιεχομένου / ειδήμων γνωστικού αντικειμένου:</strong><br/>
+Αιμιλία Σαλβάνου, Ιστορικός – Ερευνήτρια, PhD</p>
+<p><strong>Συντονιστής ομάδας σχεδιασμού και ανάπτυξης / επιστημονικός υπεύθυνος παιδαγωγικού σχεδιασμού αντικειμένου:</strong><br/>
+Αρμόδιος Τσιβάς, Συντονιστής Εκπαιδευτικού Έργου ΠΕ70 Δασκάλων, PhD</p>
+<h4>Προέλευση και άδεια</h4>
+<p><strong>Χορηγός άδειας χρήσης:</strong> ΙΤΥΕ «ΔΙΟΦΑΝΤΟΣ»<br/>
+<strong>Εκδότης:</strong> ΙΤΥΕ «ΔΙΟΦΑΝΤΟΣ»<br/>
+<strong>Αποθετήριο προέλευσης:</strong> Φωτόδεντρο Μαθησιακά Αντικείμενα (LOR)</p>
+<p>Το παρόν χορηγείται με άδεια <strong>CC BY-NC-SA 4.0</strong> (<strong>Creative Commons Attribution–NonCommercial–ShareAlike Greece 4.0</strong>), δηλαδή διατίθεται για ελεύθερη χρήση, αναπαραγωγή, αναδιανομή, παρουσίαση και αξιοποίηση, με την προϋπόθεση να μην υπάρχει πρόθεση εμπορικής εκμετάλλευσης. Απαιτείται αναφορά του δημιουργού ή του δικαιούχου της άδειας. Οποιοδήποτε παράγωγο έργο μπορεί να διανεμηθεί μόνο με την ίδια ή παρόμοια άδεια.</p>
+</div></details>
+</section>
+<section aria-labelledby="tab-encryption-app" class="tab-content" hidden="" id="encryption-app" role="tabpanel">
+<h2>5. Εφαρμογή κρυπτογράφησης</h2>
+<div class="embedded-app-shell">
+<iframe
+  class="embedded-app-frame"
+  src="Εφαρμογή Κρυπτογράφησης.html"
+  title="Εφαρμογή κρυπτογράφησης με τον κώδικα της Φιλικής Εταιρείας"
+  loading="lazy">
+</iframe>
+<p class="embedded-app-fallback">Αν η εφαρμογή δεν εμφανιστεί μέσα στο πλαίσιο, <a href="Εφαρμογή Κρυπτογράφησης.html" target="_blank" rel="noopener">άνοιξέ την σε νέο παράθυρο</a>.</p>
+</div>
+</section>
+<section aria-labelledby="tab-revolution" class="tab-content" hidden="" id="revolution" role="tabpanel">
+<h2>6. Από τη μυστική προετοιμασία στην Επανάσταση</h2>
+<div class="synthesis-grid">
+<div class="summary-card"><h4>Η άρνηση του Καποδίστρια</h4><p>Ο Ιωάννης Καποδίστριας δεν αποδέχθηκε την ηγεσία, επειδή θεωρούσε ότι οι διεθνείς και πολιτικές συνθήκες δεν ευνοούσαν το εγχείρημα.</p></div>
+<div class="summary-card"><h4>Η ηγεσία του Υψηλάντη</h4><p>Το 1820 ο Αλέξανδρος Υψηλάντης ανέλαβε την αρχηγία και έλαβε τον τίτλο «Γενικός Επίτροπος της Αρχής».</p></div>
+<div class="summary-card"><h4>Η έναρξη</h4><p>Τον Φεβρουάριο του 1821 ο Υψηλάντης πέρασε τον Προύθο και κήρυξε την Επανάσταση στις Παραδουνάβιες Ηγεμονίες.</p></div>
+<div class="summary-card"><h4>Η ιστορική συμβολή</h4><p>Η Φιλική Εταιρεία δημιούργησε δίκτυα, διέδωσε τον επαναστατικό σκοπό και συνέβαλε στην προετοιμασία. Δεν καθόρισε όμως μόνη της όλη την πορεία ή το πολίτευμα της ανεξάρτητης Ελλάδας.</p></div>
+</div>
+
+<div class="activity">
+<div class="question">1. Ποια ακολουθία γεγονότων είναι σωστή;</div>
+<div class="options">
+<label><input data-progress="" data-save="" name="q8" type="radio" value="A"/>Ίδρυση → άρνηση Καποδίστρια → ηγεσία Υψηλάντη → έναρξη κινήματος.</label>
+<label><input data-progress="" data-save="" name="q8" type="radio" value="B"/>Ηγεσία Υψηλάντη → ίδρυση → άρνηση Καποδίστρια → έναρξη κινήματος.</label>
+<label><input data-progress="" data-save="" name="q8" type="radio" value="C"/>Έναρξη κινήματος → ίδρυση → ηγεσία Υψηλάντη.</label>
+<label><input data-progress="" data-save="" name="q8" type="radio" value="D"/>Άρνηση Καποδίστρια → έναρξη κινήματος → ίδρυση.</label>
+</div>
+<button class="check-btn" data-correct="A" data-feedback="fb8" data-group="q8" data-right="Σωστά. Η ακολουθία δείχνει τη μετάβαση από την οργάνωση στην επαναστατική δράση." data-wrong="Χρησιμοποίησε τη χρονογραμμή στην αρχή της εφαρμογής.">Έλεγχος</button>
+<div aria-live="polite" class="feedback" id="fb8"></div>
+</div>
+<div class="activity">
+<div class="question">2. Ποια είναι η πιο ισορροπημένη ιστορική αποτίμηση της Φιλικής Εταιρείας;</div>
+<div class="options">
+<label><input data-progress="" data-save="" name="q9" type="radio" value="A"/>Η Εταιρεία σχεδίασε και έλεγξε κάθε γεγονός της Επανάστασης.</label>
+<label><input data-progress="" data-save="" name="q9" type="radio" value="B"/>Η Εταιρεία δεν είχε καμία ουσιαστική συμβολή.</label>
+<label><input data-progress="" data-save="" name="q9" type="radio" value="C"/>Η Εταιρεία συνέβαλε καθοριστικά στην προετοιμασία, αλλά η Επανάσταση εξελίχθηκε μέσα από πολλούς φορείς, κοινωνικές ομάδες και απρόβλεπτες συνθήκες.</label>
+<label><input data-progress="" data-save="" name="q9" type="radio" value="D"/>Η μοναδική της λειτουργία ήταν η κρυπτογράφηση επιστολών.</label>
+</div>
+<button class="check-btn" data-correct="C" data-feedback="fb9" data-group="q9" data-right="Σωστά. Η διατύπωση αναγνωρίζει τη μεγάλη συμβολή χωρίς να αποδίδει στην Εταιρεία απόλυτο έλεγχο των γεγονότων." data-wrong="Απόφυγε τόσο την υπερβολή όσο και την υποτίμηση της ιστορικής της συμβολής.">Έλεγχος</button>
+<div aria-live="polite" class="feedback" id="fb9"></div>
+</div>
+<div class="activity">
+<div class="question">Τελική σύνθεση: Πώς συνδέονται τα εμπορικά δίκτυα, η μυστικότητα, η μύηση και η ηγεσία με την προετοιμασία της Επανάστασης;</div>
+<textarea data-progress-text="" data-save="" id="finalSynthesis" placeholder="Γράψε 8–10 προτάσεις και χρησιμοποίησε τουλάχιστον τρεις διαφορετικές πηγές ή ενότητες της εφαρμογής."></textarea>
+<details class="self-check"><summary>Κριτήρια αυτοελέγχου</summary><div class="checklist">
+<label><input data-save="" type="checkbox"/> Συνδέω τα δίκτυα των εμπόρων με τη διάδοση πληροφοριών.</label>
+<label><input data-save="" type="checkbox"/> Εξηγώ γιατί η μύηση και οι κώδικες προστάτευαν την οργάνωση.</label>
+<label><input data-save="" type="checkbox"/> Αναφέρω την αλλαγή ηγεσίας από την προσδοκία Καποδίστρια στον Υψηλάντη.</label>
+<label><input data-save="" type="checkbox"/> Αναγνωρίζω τόσο τη συμβολή όσο και τα όρια της Εταιρείας.</label>
+</div></details>
+</div>
+</section>
+<details class="glossary" id="globalGlossary">
+<summary>Γλωσσάριο βασικών όρων</summary>
+<div>
+<p><strong>Κατήχηση:</strong> η διαδικασία με την οποία ένα νέο μέλος ενημερωνόταν, δεσμευόταν με όρκο και εντασσόταν στη μυστική οργάνωση.</p>
+<p><strong>Πρόκριτοι:</strong> ισχυροί τοπικοί παράγοντες και εκπρόσωποι των χριστιανικών κοινοτήτων.</p>
+<p><strong>Παροικία:</strong> οργανωμένη κοινότητα Ελλήνων που ζούσαν έξω από τον κυρίως ελληνικό χώρο.</p>
+<p><strong>Ομόδοξη δύναμη:</strong> κράτος με κοινό θρησκευτικό δόγμα· εδώ εννοείται η ορθόδοξη Ρωσία.</p>
+<p><strong>Αόρατη Αρχή:</strong> η μυστική ανώτερη ηγεσία της Φιλικής Εταιρείας.</p>
+<p><strong>Μετωνυμικό λεξικό:</strong> σύστημα στο οποίο πρόσωπα, λαοί ή έννοιες αντικαθίστανται από συμφωνημένες κωδικές λέξεις.</p>
+<p><strong>Αβασίλευτη δημοκρατία:</strong> δημοκρατικό πολίτευμα χωρίς μονάρχη.</p>
+</div>
+</details>
+
+<div class="controls" id="globalControls">
+<span aria-live="polite" class="status" id="saveStatus"></span>
+<button class="action-btn" id="saveNow">Αποθήκευση τώρα</button>
+<button class="secondary-btn" id="printBtn">Εκτύπωση / PDF</button>
+<button class="danger-btn" id="resetBtn">Καθαρισμός εργασίας</button>
+</div>
+<footer>
+    Προσαρμογή και εκπαιδευτική επιμέλεια: Παναγιώτης Δόμβρος, Εκπαιδευτικός‑Θεατρολόγος, Επιμορφωτής Τ.Π.Ε., Διευθυντής 1ου Γυμνασίου Πυλαίας.
+    <div class="small">Η αποθήκευση γίνεται αποκλειστικά στον συγκεκριμένο φυλλομετρητή και στη συγκεκριμένη συσκευή. Δεν αποστέλλονται δεδομένα σε διακομιστή.</div>
+</footer>
+</section>
+</main>
+<script>
+(() => {
+  'use strict';
+  const PREFIX = 'filikiEtaireia_v2_';
+  const tabs = [...document.querySelectorAll('[role="tab"]')];
+  const panels = [...document.querySelectorAll('[role="tabpanel"]')];
+  const status = document.getElementById('saveStatus');
+
+  function openTab(id, focus = false) {
+    tabs.forEach(tab => {
+      const active = tab.dataset.tab === id;
+      tab.setAttribute('aria-selected', String(active));
+      tab.tabIndex = active ? 0 : -1;
+      if (active && focus) tab.focus();
+    });
+    panels.forEach(panel => {
+      const active = panel.id === id;
+      panel.classList.toggle('active', active);
+      panel.hidden = !active;
+    });
+
+    const hideGlobalTools = id === 'encryption-app';
+    const globalGlossary = document.getElementById('globalGlossary');
+    const globalControls = document.getElementById('globalControls');
+    if (globalGlossary) globalGlossary.hidden = hideGlobalTools;
+    if (globalControls) globalControls.hidden = hideGlobalTools;
+
+    localStorage.setItem(PREFIX + 'activeTab', id);
+    window.scrollTo({top: document.querySelector('.tabs-wrap').offsetTop - 8, behavior: 'smooth'});
+  }
+
+  tabs.forEach((tab, index) => {
+    tab.addEventListener('click', () => openTab(tab.dataset.tab));
+    tab.addEventListener('keydown', event => {
+      let next = null;
+      if (event.key === 'ArrowRight') next = (index + 1) % tabs.length;
+      if (event.key === 'ArrowLeft') next = (index - 1 + tabs.length) % tabs.length;
+      if (event.key === 'Home') next = 0;
+      if (event.key === 'End') next = tabs.length - 1;
+      if (next !== null) {
+        event.preventDefault();
+        openTab(tabs[next].dataset.tab, true);
+      }
+    });
+  });
+
+  function keyFor(el, index) {
+    if (el.type === 'radio') return PREFIX + 'radio_' + el.name;
+    if (el.id) return PREFIX + el.id;
+    return PREFIX + 'field_' + index;
+  }
+
+  const savables = [...document.querySelectorAll('[data-save]')];
+  savables.forEach((el, index) => {
+    const key = keyFor(el, index);
+    const saved = localStorage.getItem(key);
+    if (saved !== null) {
+      if (el.type === 'radio') el.checked = el.value === saved;
+      else if (el.type === 'checkbox') el.checked = saved === 'true';
+      else el.value = saved;
+    }
+    const eventName = el.tagName === 'TEXTAREA' || el.tagName === 'INPUT' ? 'input' : 'change';
+    el.addEventListener(eventName, () => {
+      if (el.type === 'radio') {
+        if (el.checked) localStorage.setItem(key, el.value);
+      } else if (el.type === 'checkbox') {
+        localStorage.setItem(key, String(el.checked));
+      } else {
+        localStorage.setItem(key, el.value);
+      }
+      setStatus('Αυτόματη αποθήκευση: ' + new Date().toLocaleTimeString('el-GR', {hour:'2-digit', minute:'2-digit'}));
+      updateProgress();
+    });
+  });
+
+  const dateInput = document.getElementById('studentDate');
+  if (!dateInput.value) {
+    const today = new Date();
+    const local = new Date(today.getTime() - today.getTimezoneOffset() * 60000).toISOString().slice(0,10);
+    dateInput.value = local;
+    localStorage.setItem(PREFIX + 'studentDate', local);
+  }
+
+  document.querySelectorAll('.check-btn[data-group]').forEach(button => {
+    button.addEventListener('click', () => {
+      const selected = document.querySelector(`input[name="${button.dataset.group}"]:checked`);
+      const fb = document.getElementById(button.dataset.feedback);
+      if (!selected) {
+        fb.className = 'feedback incorrect';
+        fb.textContent = 'Επίλεξε πρώτα μία απάντηση.';
+      } else if (selected.value === button.dataset.correct) {
+        fb.className = 'feedback correct';
+        fb.textContent = button.dataset.right;
+      } else {
+        fb.className = 'feedback incorrect';
+        fb.textContent = button.dataset.wrong;
+      }
+    });
+  });
+
+  document.getElementById('cryptCheck').addEventListener('click', () => {
+    const values = ['crypt1','crypt2','crypt3'].map(id => document.getElementById(id).value);
+    const fb = document.getElementById('cryptFeedback');
+    const allFilled = values.every(Boolean);
+    if (!allFilled) {
+      fb.className = 'feedback incorrect';
+      fb.textContent = 'Συμπλήρωσε και τα τρία κενά.';
+    } else if (values.every(v => v === 'correct')) {
+      fb.className = 'feedback correct';
+      fb.textContent = 'Σωστά: σύννεφα = μέλη, σιδηροί = Άγγλοι, αγκάθι = εχθρός.';
+    } else {
+      fb.className = 'feedback incorrect';
+      fb.textContent = 'Υπάρχει λάθος σε μία ή περισσότερες κωδικές λέξεις. Έλεγξε ξανά την Πηγή 9.';
+    }
+  });
+
+  function setStatus(text) {
+    status.textContent = text;
+    clearTimeout(setStatus.timer);
+    setStatus.timer = setTimeout(() => {
+      status.textContent = 'Οι απαντήσεις αποθηκεύονται αυτόματα σε αυτή τη συσκευή.';
+    }, 3500);
+  }
+
+  document.getElementById('saveNow').addEventListener('click', () => {
+    savables.forEach((el,index) => {
+      const key = keyFor(el,index);
+      if (el.type === 'radio' && el.checked) localStorage.setItem(key, el.value);
+      else if (el.type === 'checkbox') localStorage.setItem(key, String(el.checked));
+      else if (el.type !== 'radio') localStorage.setItem(key, el.value);
+    });
+    setStatus('Η εργασία αποθηκεύτηκε σε αυτόν τον φυλλομετρητή και σε αυτή τη συσκευή.');
+  });
+
+  document.getElementById('printBtn').addEventListener('click', () => window.print());
+
+  document.getElementById('resetBtn').addEventListener('click', () => {
+    const ok = window.confirm('Να διαγραφούν όλες οι αποθηκευμένες απαντήσεις αυτής της εφαρμογής από τη συσκευή;');
+    if (!ok) return;
+    Object.keys(localStorage).filter(k => k.startsWith(PREFIX)).forEach(k => localStorage.removeItem(k));
+    location.reload();
+  });
+
+  function updateProgress() {
+    const radioNames = [...new Set([...document.querySelectorAll('input[type="radio"][data-progress]')].map(r => r.name))];
+    const radioDone = radioNames.filter(name => document.querySelector(`input[name="${name}"]:checked`)).length;
+    const textareas = [...document.querySelectorAll('[data-progress-text]')];
+    const textDone = textareas.filter(t => t.value.trim().length >= 15).length;
+    const selects = [...document.querySelectorAll('[data-progress-select]')];
+    const selectDone = selects.filter(s => s.value).length;
+    const total = radioNames.length + textareas.length + selects.length;
+    const done = radioDone + textDone + selectDone;
+    const percent = total ? Math.round(done / total * 100) : 0;
+    document.getElementById('progressBar').style.width = percent + '%';
+    document.getElementById('progressText').textContent = percent + '%';
+  }
+
+  const savedTab = localStorage.getItem(PREFIX + 'activeTab');
+  if (savedTab && document.getElementById(savedTab)) openTab(savedTab);
+  updateProgress();
+})();
+</script>
+</body>
+</html>
